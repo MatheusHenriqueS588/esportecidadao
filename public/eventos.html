@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventos Esportivos - Esporte Cidadão</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dark-blue': '#1A237E',
+                        'primary-red': '#D32F2F',
+                        'primary-green': '#388E3C',
+                        'primary-yellow': '#FBC02D',
+                        'primary-purple': '#7B1FA2',
+                        'light-bg': '#f4f7f6',
+                        'action-blue': '#3499FF',
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Nav Links */
+        .nav-link { padding: 8px 12px; border-radius: 6px; color: #1A237E; font-weight: 600; transition: background-color 0.3s, color 0.3s; }
+        .nav-link:hover { background-color: rgba(26, 35, 126, 0.1); }
+        .btn-primary { background-color: #D32F2F; color: white; padding: 8px 15px; border-radius: 9999px; font-weight: 700; text-decoration: none; transition: background-color 0.3s, transform 0.1s; display: inline-block; }
+        .btn-primary:hover { background-color: #B71C1C; transform: translateY(-1px); box-shadow: 0 4px 10px rgba(211, 47, 47, 0.3); }
+        .btn-secondary { background-color: #1A237E; color: white; padding: 8px 15px; border-radius: 9999px; font-weight: 600; text-decoration: none; transition: background-color 0.3s, transform 0.1s; display: inline-block; }
+        .btn-secondary:hover { background-color: #0F164D; transform: translateY(-1px); box-shadow: 0 4px 10px rgba(26, 35, 126, 0.3); }
+        .mobile-nav-link { display: block; width: 100%; padding: 10px 15px; border-radius: 6px; font-weight: 600; color: #1A237E; text-decoration: none; transition: background-color 0.2s; }
+        .mobile-nav-link:hover { background-color: #E0E0F0; }
+    </style>
+</head>
+<body class="bg-light-bg text-gray-800 min-h-screen">
+
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <a href="index.html" class="flex items-center text-xl font-bold text-dark-blue">
+                    <img src="imgs/logo_esporte_cidadao.png" alt="Logo Esporte Cidadão" class="h-12 w-12 mr-3 object-contain">
+                    <span class="hidden md:inline">Secretaria de Esportes</span>
+                </a>
+                
+                <button id="menu-toggle" class="md:hidden text-gray-600 hover:text-dark-blue focus:outline-none">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+
+                <nav id="main-nav" class="hidden md:block">
+                    <ul class="flex space-x-4">
+                        <li><a href="modalidades.html" class="nav-link">Modalidades</a></li>
+                        <li><a href="nucleos.html" class="nav-link">Núcleos Próximos</a></li>
+                        <li><a href="eventos.html" class="nav-link font-extrabold text-primary-red">Eventos</a></li>
+                        <li class="relative group">
+                            <button class="nav-link flex items-center">
+                                Sistema <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="absolute right-0 mt-2 w-56 bg-white border border-gray-200 rounded-lg shadow-xl hidden group-hover:block transition duration-200 ease-out z-50">
+                                <a href="professor-dashboard.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Chamada (Professor)</a>
+                                <a href="minha-conta.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Minha Conta (Aluno)</a>
+                            </div>
+                        </li>
+                        <li><a href="inscricao.html" class="btn-primary">Inscreva-se</a></li>
+                        <li><a href="login.html" class="btn-secondary">Login</a></li>
+                    </ul>
+                </nav>
+            </div>
+            
+            <nav id="mobile-nav" class="hidden md:hidden mt-4">
+                <ul class="flex flex-col space-y-2">
+                    <li><a href="modalidades.html" class="mobile-nav-link">Modalidades</a></li>
+                    <li><a href="nucleos.html" class="mobile-nav-link">Núcleos Próximos</a></li>
+                    <li><a href="eventos.html" class="mobile-nav-link border-l-4 border-primary-red">Eventos</a></li>
+                    <li><a href="professor-dashboard.html" class="mobile-nav-link border-l-4 border-primary-green">Chamada (Professor)</a></li>
+                    <li><a href="minha-conta.html" class="mobile-nav-link border-l-4 border-primary-purple">Minha Conta (Aluno)</a></li>
+                    <li><a href="inscricao.html" class="mobile-nav-link bg-primary-red text-white">Inscreva-se</a></li>
+                    <li><a href="login.html" class="mobile-nav-link bg-dark-blue text-white">Login / Cadastro</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main class="container mx-auto px-4 py-8 max-w-7xl">
+        <h1 class="text-3xl md:text-4xl font-extrabold text-dark-blue mb-4 border-b-4 border-primary-red pb-2">
+            🗓️ Calendário de Eventos Esportivos
+        </h1>
+        <p class="text-lg text-gray-600 mb-8">
+            Confira aqui os próximos festivais, torneios e atividades especiais promovidas pela Secretaria de Esportes de Indaiatuba.
+        </p>
+
+        <div class="flex flex-wrap gap-4 mb-8 p-4 bg-white rounded-xl shadow-md">
+            <h3 class="font-bold text-gray-700 w-full sm:w-auto">Filtrar por:</h3>
+            <select class="p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-green">
+                <option value="todos">Todos os Eventos</option>
+                <option value="festival">Festival Esporte Cidadão</option>
+                <option value="competicao">Competições Oficiais</option>
+                <option value="lazer">Lazer e Recreação</option>
+            </select>
+            <select class="p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-green">
+                <option value="proximos">Próximos 30 Dias</option>
+                <option value="este_mes">Este Mês</option>
+                <option value="trimestre">Próximo Trimestre</option>
+            </select>
+        </div>
+
+        <div id="eventos-list" class="space-y-6">
+            
+            <div class="event-card bg-white p-6 rounded-2xl shadow-xl flex flex-col md:flex-row gap-6 border-l-8 border-primary-red hover:shadow-2xl transition duration-300">
+                
+                <div class="flex-shrink-0 text-center p-3 border-r md:border-r-4 border-primary-red md:pr-6">
+                    <p class="text-4xl font-extrabold text-primary-red">20</p>
+                    <p class="text-lg font-bold text-gray-600 -mt-1">NOV</p>
+                    <p class="text-sm text-gray-500 mt-2">Sábado</p>
+                </div>
+
+                <div class="flex-grow">
+                    <h2 class="text-2xl font-extrabold text-dark-blue mb-2">Festival de Ginástica Artística e Rítmica</h2>
+                    <p class="text-gray-600 mb-3">Grande demonstração semestral das habilidades adquiridas pelos alunos das modalidades de Ginástica. Aberto ao público!</p>
+                    
+                    <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+                        <span class="flex items-center text-primary-red font-semibold">
+                            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                            14:00 - 18:00
+                        </span>
+                        <span class="flex items-center text-dark-blue font-semibold">
+                            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.828 0l-4.243-4.243m10.606-2.828l4.243-4.243a1.998 1.998 0 00-2.828 0l-4.243 4.243m-2.828 0l-4.243-4.243a1.998 1.998 0 00-2.828 0l4.243 4.243"></path></svg>
+                            Centro de Ginástica (Rua Nicarágua)
+                        </span>
+                    </div>
+                </div>
+
+                <div class="flex-shrink-0 mt-4 md:mt-0 md:pl-6 border-t md:border-t-0 md:border-l border-gray-200 flex items-center">
+                    <a href="#" class="btn-primary py-2 px-6 shadow-lg uppercase text-sm hover:shadow-xl">
+                        Ver Detalhes
+                    </a>
+                </div>
+            </div>
+
+            <div class="event-card bg-white p-6 rounded-2xl shadow-md flex flex-col md:flex-row gap-6 border-l-8 border-primary-green hover:shadow-xl transition duration-300">
+                 <div class="flex-shrink-0 text-center p-3 border-r md:border-r-4 border-primary-green md:pr-6">
+                    <p class="text-4xl font-extrabold text-primary-green">05</p>
+                    <p class="text-lg font-bold text-gray-600 -mt-1">DEZ</p>
+                    <p class="text-sm text-gray-500 mt-2">Quinta</p>
+                </div>
+
+                <div class="flex-grow">
+                    <h2 class="text-2xl font-extrabold text-dark-blue mb-2">Torneio Inter-Núcleos de Futsal</h2>
+                    <p class="text-gray-600 mb-3">Competição amigável entre os alunos dos diversos núcleos de Indaiatuba. Um dia de muita emoção e Fair Play.</p>
+                    
+                    <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+                        <span class="flex items-center text-primary-green font-semibold">
+                            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            08:00 - 17:00
+                        </span>
+                        <span class="flex items-center text-dark-blue font-semibold">
+                            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.828 0l-4.243-4.243m10.606-2.828l4.243-4.243a1.998 1.998 0 00-2.828 0l-4.243 4.243m-2.828 0l-4.243-4.243a1.998 1.998 0 00-2.828 0l4.243 4.243"></path></svg>
+                            Complexo Esportivo Morada do Sol
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="event-card bg-white p-6 rounded-2xl shadow-md flex flex-col md:flex-row gap-6 border-l-8 border-primary-yellow hover:shadow-xl transition duration-300">
+                 <div class="flex-shrink-0 text-center p-3 border-r md:border-r-4 border-primary-yellow md:pr-6">
+                    <p class="text-4xl font-extrabold text-primary-yellow">15</p>
+                    <p class="text-lg font-bold text-gray-600 -mt-1">DEZ</p>
+                    <p class="text-sm text-gray-500 mt-2">Quarta</p>
+                </div>
+
+                <div class="flex-grow">
+                    <h2 class="text-2xl font-extrabold text-dark-blue mb-2">Aulão de Lutas Integradas (Judô, Jiu-Jitsu, Capoeira)</h2>
+                    <p class="text-gray-600 mb-3">Encontro de todas as modalidades de luta para troca de experiências e técnicas. Aberto a todos os inscritos!</p>
+                    
+                    <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+                        <span class="flex items-center text-primary-yellow font-semibold">
+                            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            19:00 - 21:00
+                        </span>
+                        <span class="flex items-center text-dark-blue font-semibold">
+                            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.828 0l-4.243-4.243m10.606-2.828l4.243-4.243a1.998 1.998 0 00-2.828 0l-4.243 4.243m-2.828 0l-4.243-4.243a1.998 1.998 0 00-2.828 0l4.243 4.243"></path></svg>
+                            Centro de Lutas João Pioli
+                        </span>
+                    </div>
+                </div>
+            </div>
+            
+            <p class="text-center text-gray-500 mt-10">Para mais eventos e informações, entre em contato com a Secretaria.</p>
+        </div>
+        
+    </main>
+    
+    <footer class="bg-dark-blue text-white mt-12 py-6">
+        <div class="container mx-auto px-4 text-center text-sm">
+            <p>&copy; 2025 Secretaria Municipal de Esportes de Indaiatuba. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+    <script>
+        // JS do Menu Mobile (para consistência entre as páginas)
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuToggle = document.getElementById('menu-toggle');
+            const mobileNav = document.getElementById('mobile-nav');
+            if (menuToggle && mobileNav) {
+                menuToggle.addEventListener('click', () => {
+                    mobileNav.classList.toggle('hidden');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

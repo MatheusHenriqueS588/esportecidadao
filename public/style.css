@@ -1,0 +1,133 @@
+/*
+ * style.css
+ * Estilos customizados globais para o Projeto Esporte Cidadão.
+ * Este CSS deve ser usado junto com o Tailwind CSS (via CDN ou build).
+ */
+
+/* ---------------------------------------------------- */
+/* 1. ESTILOS DE NAVEGAÇÃO E BOTÕES */
+/* ---------------------------------------------------- */
+
+/* Links de Navegação Padrão (Desktop: Modalidades, Núcleos, Eventos) */
+.nav-link {
+    padding: 8px 12px;
+    border-radius: 6px;
+    color: #1A237E; /* dark-blue */
+    font-weight: 600;
+    transition: background-color 0.3s, color 0.3s;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.nav-link:hover {
+    background-color: rgba(26, 35, 126, 0.1); /* 10% de opacidade do dark-blue */
+    color: #1A237E;
+}
+
+/* Botão de Ação Primário: Inscreva-se */
+.btn-primary {
+    background-color: #D32F2F; /* primary-red */
+    color: white;
+    padding: 8px 15px;
+    border-radius: 9999px; /* rounded-full */
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.3s, transform 0.1s, box-shadow 0.3s;
+    display: inline-block;
+    border: 2px solid transparent;
+}
+
+.btn-primary:hover {
+    background-color: #B71C1C; /* Um vermelho mais escuro */
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(211, 47, 47, 0.3);
+}
+
+/* Botão de Ação Secundário: Login/Conta/Sair */
+.btn-secondary {
+    background-color: #1A237E; /* dark-blue */
+    color: white;
+    padding: 8px 15px;
+    border-radius: 9999px; /* rounded-full */
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.3s, transform 0.1s, box-shadow 0.3s;
+    display: inline-block;
+    border: 2px solid transparent;
+}
+
+.btn-secondary:hover {
+    background-color: #0F164D; /* Um azul mais escuro */
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(26, 35, 126, 0.3);
+}
+
+/* Links de Navegação Mobile (Para o menu Hamburguer) */
+.mobile-nav-link {
+    display: block;
+    width: 100%;
+    padding: 10px 15px;
+    border-radius: 6px;
+    font-weight: 600;
+    color: #1A237E;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.mobile-nav-link:hover {
+    background-color: #E0E0F0;
+}
+
+/* ---------------------------------------------------- */
+/* 2. ESTILOS DE FORMULÁRIO E SISTEMA (Reutilização) */
+/* ---------------------------------------------------- */
+
+/* Contêiner de Seção de Formulário (Inscrição, Conta, Dashboard) */
+.form-section {
+    background-color: white;
+    padding: 1.5rem 2rem;
+    border-radius: 0.75rem; /* rounded-xl */
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); /* shadow-lg */
+    margin-bottom: 2rem;
+    border-top-width: 4px;
+}
+
+/* Título de Seção */
+.form-title {
+    font-size: 1.5rem; /* text-2xl */
+    font-weight: 800; /* font-extrabold */
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom-width: 2px;
+}
+
+/* Campo de Input Padrão */
+.text-input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #d1d5db; /* border-gray-300 */
+    border-radius: 0.5rem; /* rounded-lg */
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.text-input:focus {
+    outline: none;
+    border-color: #3499FF; /* Cor de foco action-blue */
+    box-shadow: 0 0 0 3px rgba(52, 153, 255, 0.3); /* ring-2 focus:ring-action-blue */
+}
+
+/* Estilos de Abas (Tabs) para Login/Dashboard */
+.tab-button {
+    padding: 0.75rem 1rem;
+    font-weight: 700; /* font-bold */
+    color: #4b5563; /* text-gray-600 */
+    border-bottom-width: 4px;
+    border-color: transparent;
+    transition: border-color 0.3s, color 0.3s;
+    cursor: pointer;
+}
+
+.tab-button.active {
+    color: #1A237E; /* dark-blue */
+    border-color: #1A237E; /* dark-blue */
+}

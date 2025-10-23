@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Conta - Esporte Cidadão</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dark-blue': '#1A237E',
+                        'primary-red': '#D32F2F',
+                        'primary-green': '#388E3C',
+                        'primary-yellow': '#FBC02D',
+                        'primary-purple': '#7B1FA2',
+                        'light-bg': '#f4f7f6',
+                        'action-blue': '#3499FF',
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Nav Links */
+        .nav-link { padding: 8px 12px; border-radius: 6px; color: #1A237E; font-weight: 600; transition: background-color 0.3s, color 0.3s; }
+        .nav-link:hover { background-color: rgba(26, 35, 126, 0.1); }
+        .btn-primary { background-color: #D32F2F; color: white; padding: 8px 15px; border-radius: 9999px; font-weight: 700; text-decoration: none; transition: background-color 0.3s, transform 0.1s; display: inline-block; }
+        .btn-primary:hover { background-color: #B71C1C; transform: translateY(-1px); box-shadow: 0 4px 10px rgba(211, 47, 47, 0.3); }
+        .btn-secondary { background-color: #1A237E; color: white; padding: 8px 15px; border-radius: 9999px; font-weight: 600; text-decoration: none; transition: background-color 0.3s, transform 0.1s; display: inline-block; }
+        .btn-secondary:hover { background-color: #0F164D; transform: translateY(-1px); box-shadow: 0 4px 10px rgba(26, 35, 126, 0.3); }
+        .mobile-nav-link { display: block; width: 100%; padding: 10px 15px; border-radius: 6px; font-weight: 600; color: #1A237E; text-decoration: none; transition: background-color 0.2s; }
+        .mobile-nav-link:hover { background-color: #E0E0F0; }
+
+        /* Estilos específicos da Conta */
+        .info-card {
+            @apply bg-white p-6 rounded-xl shadow-lg mb-6;
+        }
+        .data-label {
+            @apply font-bold text-dark-blue block;
+        }
+        .data-value {
+            @apply text-gray-700 text-lg mb-4;
+        }
+    </style>
+</head>
+<body class="bg-light-bg text-gray-800 min-h-screen">
+
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <a href="index.html" class="flex items-center text-xl font-bold text-dark-blue">
+                    <img src="imgs/logo_esporte_cidadao.png" alt="Logo Esporte Cidadão" class="h-12 w-12 mr-3 object-contain">
+                    <span class="hidden md:inline">Secretaria de Esportes</span>
+                </a>
+                
+                <button id="menu-toggle" class="md:hidden text-gray-600 hover:text-dark-blue focus:outline-none">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+
+                <nav id="main-nav" class="hidden md:block">
+                    <ul class="flex space-x-4">
+                        <li><a href="modalidades.html" class="nav-link">Modalidades</a></li>
+                        <li><a href="nucleos.html" class="nav-link">Núcleos Próximos</a></li>
+                        <li><a href="eventos.html" class="nav-link">Eventos</a></li>
+                        <li class="relative group">
+                            <button class="nav-link flex items-center font-extrabold text-primary-purple">
+                                Sistema <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="absolute right-0 mt-2 w-56 bg-white border border-gray-200 rounded-lg shadow-xl hidden group-hover:block transition duration-200 ease-out z-50">
+                                <a href="professor-dashboard.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Chamada (Professor)</a>
+                                <a href="minha-conta.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 font-extrabold text-primary-purple">Minha Conta (Aluno)</a>
+                            </div>
+                        </li>
+                        <li><a href="inscricao.html" class="btn-primary">Inscreva-se</a></li>
+                        <li><a href="login.html" class="btn-secondary">Sair</a></li>
+                    </ul>
+                </nav>
+            </div>
+            
+            <nav id="mobile-nav" class="hidden md:hidden mt-4">
+                <ul class="flex flex-col space-y-2">
+                    <li><a href="modalidades.html" class="mobile-nav-link">Modalidades</a></li>
+                    <li><a href="nucleos.html" class="mobile-nav-link">Núcleos Próximos</a></li>
+                    <li><a href="eventos.html" class="mobile-nav-link">Eventos</a></li>
+                    <li><a href="professor-dashboard.html" class="mobile-nav-link border-l-4 border-primary-green">Chamada (Professor)</a></li>
+                    <li><a href="minha-conta.html" class="mobile-nav-link bg-primary-purple text-white border-l-4 border-primary-purple">Minha Conta (Aluno)</a></li>
+                    <li><a href="inscricao.html" class="mobile-nav-link bg-primary-red text-white">Inscreva-se</a></li>
+                    <li><a href="login.html" class="mobile-nav-link bg-dark-blue text-white">Sair</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main class="container mx-auto px-4 py-8 max-w-5xl">
+        <h1 class="text-3xl md:text-4xl font-extrabold text-primary-purple mb-2">
+            👤 Minha Conta
+        </h1>
+        <p class="text-xl text-gray-600 mb-6">
+            Responsável: **Maria Silva** (CPF: 123.456.789-00). Gerenciando dados de **Pedro Silva**.
+        </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+            <div class="lg:col-span-1 info-card border-t-4 border-primary-green">
+                <h2 class="text-2xl font-extrabold text-primary-green mb-4 border-b pb-2">Status da Matrícula</h2>
+                
+                <div class="text-center p-4 bg-primary-green/10 rounded-lg mb-6">
+                    <p class="text-4xl font-extrabold text-primary-green">ATIVO</p>
+                    <p class="text-lg font-bold text-gray-700 mt-1">Matriculado</p>
+                </div>
+                
+                <div class="space-y-4">
+                    <div>
+                        <span class="data-label">Modalidade Atual</span>
+                        <span class="data-value">Judô (Turma Manhã)</span>
+                    </div>
+                    <div>
+                        <span class="data-label">Núcleo Esportivo</span>
+                        <span class="data-value">Centro de Lutas João Pioli</span>
+                    </div>
+                    <a href="modalidades.html" class="text-primary-red font-bold hover:underline transition duration-200 block text-center">
+                        Solicitar Troca de Modalidade
+                    </a>
+                </div>
+            </div>
+
+            <div class="lg:col-span-2 space-y-6">
+
+                <div class="info-card border-t-4 border-dark-blue">
+                    <h2 class="text-2xl font-extrabold text-dark-blue mb-4 border-b pb-2">Dados de Pedro Silva</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <span class="data-label">Nome Completo</span>
+                            <span class="data-value">Pedro Henrique Silva</span>
+                        </div>
+                        <div>
+                            <span class="data-label">Data de Nascimento</span>
+                            <span class="data-value">15/05/2015 (10 anos)</span>
+                        </div>
+                        <div>
+                            <span class="data-label">Documento (RG/Certidão)</span>
+                            <span class="data-value">45.678.901-2</span>
+                        </div>
+                        <div>
+                            <span class="data-label">Endereço</span>
+                            <span class="data-value">Rua dos Esportes, 123 - Jd. Morada do Sol</span>
+                        </div>
+                    </div>
+                    <button class="bg-primary-red text-white py-2 px-4 rounded-lg font-bold hover:bg-red-700 transition duration-300 mt-4 text-sm">
+                        Editar Dados
+                    </button>
+                </div>
+
+                <div class="info-card border-t-4 border-primary-red">
+                    <h2 class="text-2xl font-extrabold text-primary-red mb-4 border-b pb-2">Saúde e Contato</h2>
+                    
+                    <h3 class="font-extrabold text-lg text-dark-blue mb-3">Responsável e Contato</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <span class="data-label">Nome da MÃE (Principal)</span>
+                            <span class="data-value">Maria da Conceição Silva</span>
+                        </div>
+                        <div>
+                            <span class="data-label">Telefone Principal</span>
+                            <span class="data-value">(19) 98765-4321</span>
+                        </div>
+                    </div>
+
+                    <h3 class="font-extrabold text-lg text-dark-blue mt-6 mb-3 border-t pt-4">Anamnese Esportiva</h3>
+                    <div class="space-y-3 p-3 bg-gray-50 rounded-lg">
+                        <p>
+                            <span class="font-semibold text-primary-red">Problemas Cardíacos?</span> Não
+                        </p>
+                        <p>
+                            <span class="font-semibold text-primary-red">Asma/Respiratórios?</span> Sim
+                        </p>
+                        <p>
+                            <span class="font-semibold text-primary-red">Medicação Regular?</span> Não
+                        </p>
+                        <p>
+                            <span class="font-semibold text-primary-red">Alergias:</span> Pólen (Primavera) e Penicilina.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+        
+    </main>
+    
+    <footer class="bg-dark-blue text-white mt-12 py-6">
+        <div class="container mx-auto px-4 text-center text-sm">
+            <p>&copy; 2025 Secretaria Municipal de Esportes de Indaiatuba. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+    <script>
+        // JS do Menu Mobile (para consistência entre as páginas)
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuToggle = document.getElementById('menu-toggle');
+            const mobileNav = document.getElementById('mobile-nav');
+            if (menuToggle && mobileNav) {
+                menuToggle.addEventListener('click', () => {
+                    mobileNav.classList.toggle('hidden');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

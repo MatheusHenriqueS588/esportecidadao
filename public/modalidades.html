@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modalidades Esportivas - Esporte Cidadão</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dark-blue': '#1A237E',
+                        'primary-red': '#D32F2F',
+                        'primary-green': '#388E3C',
+                        'primary-yellow': '#FBC02D',
+                        'primary-purple': '#7B1FA2',
+                        'light-bg': '#f4f7f6',
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Estilos de suporte do Header e Botoes (para evitar a criação do style.css e script.js separados) */
+        
+        /* Nav Links */
+        .nav-link { padding: 8px 12px; border-radius: 6px; color: #1A237E; font-weight: 600; transition: background-color 0.3s, color 0.3s; }
+        .nav-link:hover { background-color: rgba(26, 35, 126, 0.1); }
+        .btn-primary { background-color: #D32F2F; color: white; padding: 8px 15px; border-radius: 9999px; font-weight: 700; text-decoration: none; transition: background-color 0.3s, transform 0.1s; display: inline-block; }
+        .btn-primary:hover { background-color: #B71C1C; transform: translateY(-1px); box-shadow: 0 4px 10px rgba(211, 47, 47, 0.3); }
+        .btn-secondary { background-color: #1A237E; color: white; padding: 8px 15px; border-radius: 9999px; font-weight: 600; text-decoration: none; transition: background-color 0.3s, transform 0.1s; display: inline-block; }
+        .btn-secondary:hover { background-color: #0F164D; transform: translateY(-1px); box-shadow: 0 4px 10px rgba(26, 35, 126, 0.3); }
+        .mobile-nav-link { display: block; width: 100%; padding: 10px 15px; border-radius: 6px; font-weight: 600; color: #1A237E; text-decoration: none; transition: background-color 0.2s; }
+        .mobile-nav-link:hover { background-color: #E0E0F0; }
+        
+        /* Layout Grid Específico */
+        #modalidades-grid {
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        }
+    </style>
+</head>
+<body class="bg-light-bg text-gray-800">
+
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <a href="index.html" class="flex items-center text-xl font-bold text-dark-blue">
+                    <img src="imgs/logo_esporte_cidadao.png" alt="Logo Esporte Cidadão" class="h-12 w-12 mr-3 object-contain">
+                    <span class="hidden md:inline">Secretaria de Esportes</span>
+                </a>
+                
+                <button id="menu-toggle" class="md:hidden text-gray-600 hover:text-dark-blue focus:outline-none">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+
+                <nav id="main-nav" class="hidden md:block">
+                    <ul class="flex space-x-4">
+                        <li><a href="modalidades.html" class="nav-link font-extrabold text-primary-red">Modalidades</a></li>
+                        <li><a href="nucleos.html" class="nav-link">Núcleos Próximos</a></li>
+                        <li><a href="eventos.html" class="nav-link">Eventos</a></li>
+                        <li class="relative group">
+                            <button class="nav-link flex items-center">
+                                Sistema <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="absolute right-0 mt-2 w-56 bg-white border border-gray-200 rounded-lg shadow-xl hidden group-hover:block transition duration-200 ease-out z-50">
+                                <a href="professor-dashboard.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Chamada (Professor)</a>
+                                <a href="minha-conta.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Minha Conta (Aluno)</a>
+                            </div>
+                        </li>
+                        <li><a href="inscricao.html" class="btn-primary">Inscreva-se</a></li>
+                        <li><a href="login.html" class="btn-secondary">Login</a></li>
+                    </ul>
+                </nav>
+            </div>
+            
+            <nav id="mobile-nav" class="hidden md:hidden mt-4">
+                <ul class="flex flex-col space-y-2">
+                    <li><a href="modalidades.html" class="mobile-nav-link border-l-4 border-primary-red">Modalidades</a></li>
+                    <li><a href="nucleos.html" class="mobile-nav-link">Núcleos Próximos</a></li>
+                    <li><a href="eventos.html" class="mobile-nav-link">Eventos</a></li>
+                    <li><a href="professor-dashboard.html" class="mobile-nav-link border-l-4 border-primary-green">Chamada (Professor)</a></li>
+                    <li><a href="minha-conta.html" class="mobile-nav-link border-l-4 border-primary-purple">Minha Conta (Aluno)</a></li>
+                    <li><a href="inscricao.html" class="mobile-nav-link bg-primary-red text-white">Inscreva-se</a></li>
+                    <li><a href="login.html" class="mobile-nav-link bg-dark-blue text-white">Login / Cadastro</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main class="container mx-auto px-4 py-8">
+        <h1 class="text-3xl md:text-4xl font-extrabold text-dark-blue mb-8 border-b-4 border-primary-red pb-2">
+            🏆 Conheça as 21 Modalidades do Esporte Cidadão
+        </h1>
+        <p class="text-lg text-gray-600 mb-10">
+            Encontre a atividade ideal para o seu desenvolvimento! Oferecemos uma vasta gama de esportes focados no bem-estar, disciplina e no crescimento social e físico de crianças e adolescentes.
+        </p>
+
+        <div id="modalidades-grid" class="grid gap-8">
+            <div class="text-center p-8 bg-white rounded-lg shadow-lg">Carregando modalidades...</div>
+        </div>
+        
+    </main>
+    
+    <footer class="bg-dark-blue text-white mt-12 py-6">
+        <div class="container mx-auto px-4 text-center text-sm">
+            <p>&copy; 2025 Secretaria Municipal de Esportes de Indaiatuba. Todos os direitos reservados.</p>
+            <p class="mt-1">Desenvolvido para o Programa Esporte Cidadão.</p>
+        </div>
+    </footer>
+    <script>
+        // JS do Menu Mobile (Copiado do script.js)
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuToggle = document.getElementById('menu-toggle');
+            const mobileNav = document.getElementById('mobile-nav');
+            if (menuToggle && mobileNav) {
+                menuToggle.addEventListener('click', () => {
+                    mobileNav.classList.toggle('hidden');
+                });
+            }
+        });
+
+        // -----------------------------------------------------------
+        // 1. DADOS DAS 21 MODALIDADES (Seu pedido)
+        // -----------------------------------------------------------
+        const MODALIDADES = [
+            { id: 1, nome: "Atletismo", descricao: "Engloba provas de corrida, saltos e lançamentos. É a base de todos os esportes, desenvolvendo velocidade, resistência e coordenação motora fundamental para crianças e adolescentes.", imagem: "imgs/modalidades/atletismo.jpg" },
+            { id: 2, nome: "Basquetebol", descricao: "Esporte coletivo que visa desenvolver o trabalho em equipe, agilidade, coordenação e raciocínio rápido. Enfatiza o drible, passe e arremesso em quadra.", imagem: "imgs/modalidades/basquetebol.jpg" },
+            { id: 3, nome: "Bicicross (BMX)", descricao: "Modalidade radical que consiste em corridas em pistas de terra com obstáculos e saltos. Foca no equilíbrio, na força explosiva e na superação de limites em um ambiente seguro.", imagem: "imgs/modalidades/bicicross.jpg" },
+            { id: 4, nome: "Capoeira", descricao: "Expressão cultural e arte marcial brasileira que combina luta, dança e música. Trabalha flexibilidade, ritmo, força e a história cultural do Brasil.", imagem: "imgs/modalidades/capoeira.jpg" },
+            { id: 5, nome: "Caratê", descricao: "Arte marcial que treina técnicas de defesa pessoal e ataque (socos, chutes, bloqueios). Promove disciplina, respeito, foco mental e condicionamento físico.", imagem: "imgs/modalidades/karate.jpg" },
+            { id: 6, nome: "Futebol", descricao: "O esporte mais popular, focado em táticas de jogo, controle de bola, passe e finalização. Essencial para o espírito de equipe, liderança e resistência cardiovascular.", imagem: "imgs/modalidades/futebol.jpg" },
+            { id: 7, nome: "Futsal", descricao: "Versão indoor do futebol, jogado em quadra e com menos participantes. Exige reflexos mais rápidos, passes curtos e maior agilidade em espaços reduzidos.", imagem: "imgs/modalidades/futsal.jpg" },
+            { id: 8, nome: "Ginástica Artística", descricao: "Esporte que envolve sequências de movimentos sincronizados de força, flexibilidade e equilíbrio em aparelhos (solo, barra, argolas). Desenvolve graça e domínio corporal.", imagem: "imgs/modalidades/ginastica-artistica.jpg" },
+            { id: 9, nome: "Ginástica Rítmica", descricao: "Combina balé e dança com a manipulação de aparelhos como arco, bola, fita, corda e maças. Foca na coordenação, musicalidade e expressão artística.", imagem: "imgs/modalidades/ginastica-ritmica.jpg" },
+            { id: 10, nome: "Ginástica de Trampolim", descricao: "Realização de acrobacias e saltos em um trampolim. Desenvolve a percepção espacial, coordenação aérea e força muscular do core.", imagem: "imgs/modalidades/ginastica-trampolim.jpg" },
+            { id: 11, nome: "Handebol", descricao: "Esporte coletivo jogado com as mãos, onde o objetivo é marcar gols. Promove velocidade, visão de jogo, comunicação e arremessos precisos.", imagem: "imgs/modalidades/handebol.jpg" },
+            { id: 12, nome: "Jiu-Jitsu", descricao: "Arte marcial japonesa focada em técnicas de luta de chão e imobilização. Ensina autodefesa, controle e paciência, usando a força do adversário contra ele.", imagem: "imgs/modalidades/jiu-jitsu.jpg" },
+            { id: 13, nome: "Judô", descricao: "Arte marcial que enfatiza o uso do equilíbrio e técnicas de queda. Focado no desenvolvimento moral, disciplina e no princípio do máximo de eficácia com mínimo esforço.", imagem: "imgs/modalidades/judo.jpg" },
+            { id: 14, nome: "Natação", descricao: "Exercício completo que trabalha todos os grupos musculares. Essencial para o desenvolvimento da capacidade cardiorrespiratória e sobrevivência aquática.", imagem: "imgs/modalidades/natacao.jpg" },
+            { id: 15, nome: "Skate", descricao: "Esporte de ação que exige equilíbrio, coordenação motora e criatividade para realizar manobras. Promove a persistência e a cultura urbana.", imagem: "imgs/modalidades/skate.jpg" },
+            { id: 16, nome: "Taekwondo", descricao: "Arte marcial coreana conhecida pela variedade e beleza de seus chutes. Promove flexibilidade, força nas pernas e autoconfiança.", imagem: "imgs/modalidades/taekwondo.jpg" },
+            { id: 17, nome: "Tênis", descricao: "Esporte individual que desenvolve agilidade, coordenação olho-mão e estratégia. Jogado com raquetes, é focado em golpes de precisão.", imagem: "imgs/modalidades/tenis.jpg" },
+            { id: 18, nome: "Voleibol", descricao: "Esporte coletivo que exige saltos, reflexos rápidos e comunicação. Envolve saques, passes, levantamentos e ataques acima da rede.", imagem: "imgs/modalidades/voleibol.jpg" },
+            { id: 19, nome: "Beisebol", descricao: "Esporte de campo e taco que desenvolve força, precisão e estratégia. Focado em rebatidas, arremessos e corridas entre bases.", imagem: "imgs/modalidades/beisebol.jpg" },
+            { id: 20, nome: "Tênis de Mesa", descricao: "Conhecido como pingue-pongue, é um esporte de raquete rápido que exige grande concentração, reflexos e coordenação motora fina.", imagem: "imgs/modalidades/tenis-de-mesa.jpg" },
+            { id: 21, nome: "Esgrima", descricao: "Arte marcial moderna de combate com armas brancas (florete, espada e sabre). Desenvolve disciplina, rapidez de raciocínio e precisão dos movimentos.", imagem: "imgs/modalidades/esgrima.jpg" }
+        ];
+
+        // -----------------------------------------------------------
+        // 2. FUNÇÃO PARA RENDERIZAR OS CARDS
+        // -----------------------------------------------------------
+        const modalidadesGrid = document.getElementById('modalidades-grid');
+
+        if (modalidadesGrid) {
+            let htmlContent = '';
+            
+            // Renderiza cada modalidade como um card responsivo e atraente
+            MODALIDADES.forEach(mod => {
+                htmlContent += `
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden transform hover:scale-[1.02] transition duration-300 border-t-4 border-primary-green">
+                        <img src="${mod.imagem}" alt="Imagem de ${mod.nome}" class="w-full h-48 object-cover" loading="lazy">
+                        <div class="p-6">
+                            <h2 class="text-xl font-extrabold text-dark-blue mb-2">${mod.id}. ${mod.nome}</h2>
+                            <p class="text-gray-600 text-sm leading-relaxed mb-4">${mod.descricao}</p>
+                            <a href="inscricao.html" class="text-primary-red font-bold hover:underline transition duration-200 flex items-center">
+                                Inscreva-se <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                            </a>
+                        </div>
+                    </div>
+                `;
+            });
+
+            modalidadesGrid.innerHTML = htmlContent;
+        }
+    </script>
+</body>
+</html>

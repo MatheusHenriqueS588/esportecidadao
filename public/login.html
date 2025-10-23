@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login e Cadastro - Esporte Cidadão</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dark-blue': '#1A237E',
+                        'primary-red': '#D32F2F',
+                        'primary-green': '#388E3C',
+                        'primary-yellow': '#FBC02D',
+                        'primary-purple': '#7B1FA2',
+                        'light-bg': '#f4f7f6',
+                        'action-blue': '#3499FF',
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Nav Links */
+        .nav-link { padding: 8px 12px; border-radius: 6px; color: #1A237E; font-weight: 600; transition: background-color 0.3s, color 0.3s; }
+        .nav-link:hover { background-color: rgba(26, 35, 126, 0.1); }
+        .btn-primary { background-color: #D32F2F; color: white; padding: 8px 15px; border-radius: 9999px; font-weight: 700; text-decoration: none; transition: background-color 0.3s, transform 0.1s; display: inline-block; }
+        .btn-primary:hover { background-color: #B71C1C; transform: translateY(-1px); box-shadow: 0 4px 10px rgba(211, 47, 47, 0.3); }
+        .btn-secondary { background-color: #1A237E; color: white; padding: 8px 15px; border-radius: 9999px; font-weight: 600; text-decoration: none; transition: background-color 0.3s, transform 0.1s; display: inline-block; }
+        .btn-secondary:hover { background-color: #0F164D; transform: translateY(-1px); box-shadow: 0 4px 10px rgba(26, 35, 126, 0.3); }
+        .mobile-nav-link { display: block; width: 100%; padding: 10px 15px; border-radius: 6px; font-weight: 600; color: #1A237E; text-decoration: none; transition: background-color 0.2s; }
+        .mobile-nav-link:hover { background-color: #E0E0F0; }
+
+        /* Estilo para campos de formulário e grupos */
+        .tab-content {
+            display: none;
+            padding: 1.5rem;
+            border: 1px solid #e5e7eb;
+            border-top: none;
+            border-radius: 0 0 0.5rem 0.5rem;
+            background-color: white;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .tab-button {
+            @apply px-6 py-3 font-bold text-gray-600 border-b-4 border-transparent transition duration-300;
+        }
+        .tab-button.active {
+            @apply text-dark-blue border-dark-blue;
+        }
+    </style>
+</head>
+<body class="bg-light-bg text-gray-800 min-h-screen">
+
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <a href="index.html" class="flex items-center text-xl font-bold text-dark-blue">
+                    <img src="imgs/logo_esporte_cidadao.png" alt="Logo Esporte Cidadão" class="h-12 w-12 mr-3 object-contain">
+                    <span class="hidden md:inline">Secretaria de Esportes</span>
+                </a>
+                
+                <button id="menu-toggle" class="md:hidden text-gray-600 hover:text-dark-blue focus:outline-none">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+
+                <nav id="main-nav" class="hidden md:block">
+                    <ul class="flex space-x-4">
+                        <li><a href="modalidades.html" class="nav-link">Modalidades</a></li>
+                        <li><a href="nucleos.html" class="nav-link">Núcleos Próximos</a></li>
+                        <li><a href="eventos.html" class="nav-link">Eventos</a></li>
+                        <li class="relative group">
+                            <button class="nav-link flex items-center">
+                                Sistema <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="absolute right-0 mt-2 w-56 bg-white border border-gray-200 rounded-lg shadow-xl hidden group-hover:block transition duration-200 ease-out z-50">
+                                <a href="professor-dashboard.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Chamada (Professor)</a>
+                                <a href="minha-conta.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Minha Conta (Aluno)</a>
+                            </div>
+                        </li>
+                        <li><a href="inscricao.html" class="btn-primary">Inscreva-se</a></li>
+                        <li><a href="login.html" class="btn-secondary font-extrabold">Login</a></li>
+                    </ul>
+                </nav>
+            </div>
+            
+            <nav id="mobile-nav" class="hidden md:hidden mt-4">
+                <ul class="flex flex-col space-y-2">
+                    <li><a href="modalidades.html" class="mobile-nav-link">Modalidades</a></li>
+                    <li><a href="nucleos.html" class="mobile-nav-link">Núcleos Próximos</a></li>
+                    <li><a href="eventos.html" class="mobile-nav-link">Eventos</a></li>
+                    <li><a href="professor-dashboard.html" class="mobile-nav-link border-l-4 border-primary-green">Chamada (Professor)</a></li>
+                    <li><a href="minha-conta.html" class="mobile-nav-link border-l-4 border-primary-purple">Minha Conta (Aluno)</a></li>
+                    <li><a href="inscricao.html" class="mobile-nav-link bg-primary-red text-white">Inscreva-se</a></li>
+                    <li><a href="login.html" class="mobile-nav-link bg-dark-blue text-white border-l-4 border-dark-blue">Login / Cadastro</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main class="container mx-auto px-4 py-12 max-w-lg">
+        <h1 class="text-3xl md:text-4xl font-extrabold text-dark-blue text-center mb-8">
+            Acesso ao Sistema
+        </h1>
+
+        <div class="bg-white rounded-xl shadow-2xl overflow-hidden">
+            
+            <div class="flex border-b border-gray-200">
+                <button id="tab-login" class="tab-button w-1/2 active" onclick="openTab('login')">
+                    Login
+                </button>
+                <button id="tab-cadastro" class="tab-button w-1/2" onclick="openTab('cadastro')">
+                    Primeiro Acesso (Cadastro)
+                </button>
+            </div>
+
+            <div id="content-login" class="tab-content active">
+                <p class="text-gray-600 mb-6 text-center">Entre com seu CPF ou e-mail cadastrado.</p>
+                <form action="minha-conta.html" method="GET" class="space-y-4">
+                    <div>
+                        <label for="login_user" class="block text-sm font-medium text-gray-700 mb-1">CPF / E-mail</label>
+                        <input type="text" id="login_user" name="login_user" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dark-blue focus:border-dark-blue transition duration-150" placeholder="Ex: 000.000.000-00 ou seu@email.com">
+                    </div>
+                    <div>
+                        <label for="login_senha" class="block text-sm font-medium text-gray-700 mb-1">Senha</label>
+                        <input type="password" id="login_senha" name="login_senha" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dark-blue focus:border-dark-blue transition duration-150" placeholder="Insira sua senha">
+                    </div>
+                    <div class="text-right pt-2">
+                        <a href="#" class="text-sm text-primary-red hover:text-red-700 font-medium">Esqueceu a senha?</a>
+                    </div>
+                    <button type="submit" class="w-full btn-secondary py-3 text-lg mt-4 shadow-md hover:shadow-lg transition duration-300">
+                        Acessar Conta
+                    </button>
+                    <div class="text-center pt-4">
+                         <a href="professor-dashboard.html" class="text-sm text-primary-green hover:text-green-700 font-medium">Acesso para Professores/Coordenação</a>
+                    </div>
+                </form>
+            </div>
+
+            <div id="content-cadastro" class="tab-content">
+                <p class="text-gray-600 mb-6 text-center">Crie uma conta rapidamente para acompanhar a inscrição do aluno ou acessar dados.</p>
+                <form action="#" method="POST" class="space-y-4">
+                     <div>
+                        <label for="cadastro_cpf" class="block text-sm font-medium text-gray-700 mb-1">CPF (do Responsável)</label>
+                        <input type="text" id="cadastro_cpf" name="cadastro_cpf" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-red focus:border-primary-red transition duration-150" placeholder="000.000.000-00">
+                    </div>
+                    <div>
+                        <label for="cadastro_email" class="block text-sm font-medium text-gray-700 mb-1">E-mail</label>
+                        <input type="email" id="cadastro_email" name="cadastro_email" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-red focus:border-primary-red transition duration-150" placeholder="seu@email.com">
+                    </div>
+                    <div>
+                        <label for="cadastro_senha" class="block text-sm font-medium text-gray-700 mb-1">Criar Senha</label>
+                        <input type="password" id="cadastro_senha" name="cadastro_senha" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-red focus:border-primary-red transition duration-150" placeholder="Mínimo 6 caracteres">
+                    </div>
+                    
+                    <button type="submit" class="w-full btn-primary py-3 text-lg mt-4 shadow-md hover:shadow-lg transition duration-300">
+                        Cadastrar
+                    </button>
+                    <p class="text-sm text-gray-500 pt-4 text-center">Ao cadastrar, você concorda com os termos de uso.</p>
+                </form>
+            </div>
+            
+        </div>
+    </main>
+    
+    <footer class="bg-dark-blue text-white mt-12 py-6">
+        <div class="container mx-auto px-4 text-center text-sm">
+            <p>&copy; 2025 Secretaria Municipal de Esportes de Indaiatuba. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+    <script>
+        // JS do Menu Mobile (para consistência)
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuToggle = document.getElementById('menu-toggle');
+            const mobileNav = document.getElementById('mobile-nav');
+            if (menuToggle && mobileNav) {
+                menuToggle.addEventListener('click', () => {
+                    mobileNav.classList.toggle('hidden');
+                });
+            }
+        });
+        
+        // JS para navegação entre as abas (Login/Cadastro)
+        function openTab(tabName) {
+            // Esconde todo o conteúdo
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            // Desativa todos os botões
+            document.querySelectorAll('.tab-button').forEach(button => {
+                button.classList.remove('active');
+            });
+
+            // Mostra o conteúdo e ativa o botão da aba selecionada
+            document.getElementById('content-' + tabName).classList.add('active');
+            document.getElementById('tab-' + tabName).classList.add('active');
+        }
+
+        // JS para máscaras de input (CPF)
+        document.getElementById('cadastro_cpf').addEventListener('input', function (e) {
+             e.target.value = e.target.value.replace(/\D/g, '').replace(/^(\d{3})(\d{3})(\d{3})(\d{2}).*/, '$1.$2.$3-$4');
+        });
+        
+        // Inicia na aba de Login
+        document.addEventListener('DOMContentLoaded', () => {
+            openTab('login');
+        });
+    </script>
+</body>
+</html>

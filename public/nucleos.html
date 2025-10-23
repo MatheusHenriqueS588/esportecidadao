@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Núcleos Próximos — Esporte Cidadão</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dark-blue': '#1A237E',
+                        'primary-red': '#D32F2F',
+                        'primary-green': '#388E3C',
+                        'primary-yellow': '#FBC02D',
+                        'primary-purple': '#7B1FA2',
+                        'light-bg': '#f4f7f6',
+                        'action-blue': '#3499FF', // Usado no botão Buscar
+                        'action-green': '#38ef7d', // Usado no botão Localização
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Nav Links */
+        .nav-link { padding: 8px 12px; border-radius: 6px; color: #1A237E; font-weight: 600; transition: background-color 0.3s, color 0.3s; }
+        .nav-link:hover { background-color: rgba(26, 35, 126, 0.1); }
+        .btn-primary { background-color: #D32F2F; color: white; padding: 8px 15px; border-radius: 9999px; font-weight: 700; text-decoration: none; transition: background-color 0.3s, transform 0.1s; display: inline-block; }
+        .btn-primary:hover { background-color: #B71C1C; transform: translateY(-1px); box-shadow: 0 4px 10px rgba(211, 47, 47, 0.3); }
+        .btn-secondary { background-color: #1A237E; color: white; padding: 8px 15px; border-radius: 9999px; font-weight: 600; text-decoration: none; transition: background-color 0.3s, transform 0.1s; display: inline-block; }
+        .btn-secondary:hover { background-color: #0F164D; transform: translateY(-1px); box-shadow: 0 4px 10px rgba(26, 35, 126, 0.3); }
+        .mobile-nav-link { display: block; width: 100%; padding: 10px 15px; border-radius: 6px; font-weight: 600; color: #1A237E; text-decoration: none; transition: background-color 0.2s; }
+        .mobile-nav-link:hover { background-color: #E0E0F0; }
+
+        /* Layout Específico do Mapa */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr; /* Mobile */
+            height: auto;
+        }
+
+        @media (min-width: 768px) {
+            .content-grid {
+                grid-template-columns: 380px 1fr; /* Desktop */
+                height: calc(100vh - 120px); /* Altura total da tela menos o header */
+            }
+        }
+        
+        #map { height: 400px; } /* Altura padrão para mobile */
+        @media (min-width: 768px) {
+             #map { height: 100%; }
+        }
+    </style>
+</head>
+<body class="bg-light-bg text-gray-800 min-h-screen">
+
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <a href="index.html" class="flex items-center text-xl font-bold text-dark-blue">
+                    <img src="imgs/logo_esporte_cidadao.png" alt="Logo Esporte Cidadão" class="h-12 w-12 mr-3 object-contain">
+                    <span class="hidden md:inline">Secretaria de Esportes</span>
+                </a>
+                
+                <button id="menu-toggle" class="md:hidden text-gray-600 hover:text-dark-blue focus:outline-none">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+
+                <nav id="main-nav" class="hidden md:block">
+                    <ul class="flex space-x-4">
+                        <li><a href="modalidades.html" class="nav-link">Modalidades</a></li>
+                        <li><a href="nucleos.html" class="nav-link font-extrabold text-primary-red">Núcleos Próximos</a></li>
+                        <li><a href="eventos.html" class="nav-link">Eventos</a></li>
+                        <li class="relative group">
+                            <button class="nav-link flex items-center">
+                                Sistema <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="absolute right-0 mt-2 w-56 bg-white border border-gray-200 rounded-lg shadow-xl hidden group-hover:block transition duration-200 ease-out z-50">
+                                <a href="professor-dashboard.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Chamada (Professor)</a>
+                                <a href="minha-conta.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Minha Conta (Aluno)</a>
+                            </div>
+                        </li>
+                        <li><a href="inscricao.html" class="btn-primary">Inscreva-se</a></li>
+                        <li><a href="login.html" class="btn-secondary">Login</a></li>
+                    </ul>
+                </nav>
+            </div>
+            
+            <nav id="mobile-nav" class="hidden md:hidden mt-4">
+                <ul class="flex flex-col space-y-2">
+                    <li><a href="modalidades.html" class="mobile-nav-link">Modalidades</a></li>
+                    <li><a href="nucleos.html" class="mobile-nav-link border-l-4 border-primary-red">Núcleos Próximos</a></li>
+                    <li><a href="eventos.html" class="mobile-nav-link">Eventos</a></li>
+                    <li><a href="professor-dashboard.html" class="mobile-nav-link border-l-4 border-primary-green">Chamada (Professor)</a></li>
+                    <li><a href="minha-conta.html" class="mobile-nav-link border-l-4 border-primary-purple">Minha Conta (Aluno)</a></li>
+                    <li><a href="inscricao.html" class="mobile-nav-link bg-primary-red text-white">Inscreva-se</a></li>
+                    <li><a href="login.html" class="mobile-nav-link bg-dark-blue text-white">Login / Cadastro</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <div class="container mx-auto max-w-7xl shadow-xl rounded-xl overflow-hidden mt-6 bg-white">
+        <div class="header bg-dark-blue text-white p-6 text-center">
+            <h1 class="text-3xl font-extrabold">📍 Encontre o Núcleo Esportivo Mais Próximo</h1>
+            <p class="text-gray-200 mt-1">Insira seu endereço ou use sua localização para ver os polos de Indaiatuba ordenados por distância.</p>
+        </div>
+
+        <div class="content-grid">
+            
+            <div class="p-6 bg-gray-50 overflow-y-auto border-r border-gray-200">
+                <div id="status-info" class="bg-primary-yellow/10 border-l-4 border-primary-yellow p-3 rounded text-dark-blue font-medium mb-4">
+                    <strong>✅</strong> Lista de 22 núcleos. Digite seu endereço ou use sua localização.
+                </div>
+
+                <div class="search-box mb-6">
+                    <label for="address" class="block mb-2 font-semibold text-gray-700">Endereço ou CEP do Aluno</label>
+                    <input id="address" placeholder="Ex: Rua Nove de Julho, 100, Indaiatuba" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-action-blue focus:border-action-blue" />
+                    <div class="flex gap-3 mt-3">
+                        <button class="w-full p-3 rounded-lg bg-action-blue text-white font-bold hover:bg-blue-600 transition duration-300" id="searchBtn">🔍 Buscar Núcleos</button>
+                        <button class="w-full p-3 rounded-lg bg-primary-green text-white font-bold hover:bg-green-600 transition duration-300" id="locationBtn">📍 Minha Localização</button>
+                    </div>
+                </div>
+
+                <div class="results" id="results">
+                    <h3 class="text-xl font-bold text-gray-700 mb-4 border-b border-gray-200 pb-2">Resultados (22 Totais)</h3>
+                    </div>
+            </div>
+
+            <div id="map" class="w-full h-full min-h-[400px]"></div>
+        </div>
+    </div>
+    
+    <footer class="bg-dark-blue text-white mt-6 py-6">
+        <div class="container mx-auto px-4 text-center text-sm">
+            <p>&copy; 2025 Secretaria Municipal de Esportes de Indaiatuba. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <script>
+    
+    // JS do Menu Mobile (para consistência entre as páginas)
+    document.addEventListener('DOMContentLoaded', () => {
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileNav = document.getElementById('mobile-nav');
+        if (menuToggle && mobileNav) {
+            menuToggle.addEventListener('click', () => {
+                mobileNav.classList.toggle('hidden');
+            });
+        }
+    });
+
+    /********************************************************************
+      * Lista oficial com as Coordenadas (lat/lon) - DADOS ORIGINAIS.
+      ********************************************************************/
+    const NUCLEOS = [
+        { name:"Arena Aldrovandi", address:"Av. Ângelo Berteli Neto, 1000 – Jardim Carlos Aldrovandi, Indaiatuba - SP", phone:"3816-6819", modalities:"Natação, Caratê e Futsal", lat:-23.068736018792375, lon:-47.177417278289795 },
+        { name:"Complexo Esportivo Morada do Sol", address:"Rua Ricardo Bergamini, 230 - Jardim Morada do Sol, Indaiatuba - SP", phone:"19-99698-8459", modalities:"Futsal, Basquetebol e Natação", lat:-23.12042003401736, lon:-47.22743511199952 },
+        { name:"Campo do Oliveira Camargo", address:"Rua Manoel F. Ribeiro Garcia, s/nº - Jardim Oliveira Camargo, Indaiatuba - SP", phone:"", modalities:"Futebol", lat:-23.112915884618257, lon:-47.20374584197998 },
+        { name:"Campo do São Conrado", address:"Rua José de Campos, 1091 - Jardim São Conrado, Indaiatuba - SP", phone:"", modalities:"Futebol e Beisebol", lat:-23.122077698802055, lon:-47.24446177482606 },
+        { name:"Centro de Ginástica", address:"Rua Nicarágua, 240 – Parque Boa Esperança, Indaiatuba - SP", phone:"3816-6892", modalities:"Ginástica Artística, Ginástica de Trampolim, Judô e Taekwondo", lat:-23.09234445606135, lon:-47.20372742782764 },
+        { name:"Centro Esportivo Califórnia", address:"Rua Ema Mantoanelli Tachinardi, 501 - Jardim Califórnia, Indaiatuba - SP", phone:"3835-3765", modalities:"Natação", lat:-23.108480295967247, lon:-47.21418499946595 },
+        { name:"Centro Esportivo do Trabalhador", address:"Av. Conceição, 1885 – Cidade Nova, Indaiatuba - SP", phone:"3894-3604 / 3894-3015", modalities:"Futebol, Atletismo, Natação, Futsal, Handebol, Voleibol e Basquetebol", lat:-23.077369, lon:-47.200676 },
+        { name:"Praça de Esportes Rodrigo Colli Badin", address:"Rua Helena Tomasi, 53 - Jardim Rêmulo Zoppi, Indaiatuba - SP", phone:"3816-5921", modalities:"Natação e Futebol", lat:-23.09779323027309, lon:-47.22366623586336 },
+        { name:"Centro de Lutas João Pioli", address:"Rua Antônio Magnusson, 640 – Jardim Morada do Sol, Indaiatuba - SP", phone:"", modalities:"Capoeira, Judô, Taekwondo e Jiu Jitsu", lat:-23.109649647799728, lon:-47.23821759223939 },
+        { name:"Parque Corolla", address:"Rua Serafim Gilberto Candello, s/nº - Jardim Morada do Sol, Indaiatuba - SP", phone:"3936-3301", modalities:"Futsal, Voleibol, Natação, Jiu-Jitsu e Caratê", lat:-23.130094389760806, lon:-47.241527438163764 },
+        { name:"Polo Esportivo Claudio Urbini de Freitas – Antiga Quadra 23", address:"Rua Antônio Brunetti, 151 Praça Darcy Barnabé – Jardim Morada do Sol, Indaiatuba - SP", phone:"3894-5763", modalities:"Ginástica Rítmica, Ginástica Artística e Ginástica de Trampolim", lat:-23.115422248108, lon:-47.23470926284791 },
+        { name:"Quadra de Tênis do Parque Temático", address:"Av. Engenheiro Fábio Roberto Barnabé, s/nº - Indaiatuba - SP", phone:"", modalities:"Tênis de Campo", lat:-23.103570906636936, lon:-47.22948050874855},
+        { name:"SESI", address:"Av. Francisco de Paula Leite, 2701 – Jardim Califórnia, Indaiatuba - SP", phone:"3825-4650", modalities:"Futebol, Atletismo, Tênis e Beisebol", lat:-23.115812013028677, lon:-47.22207069396973 },
+        { name:"CRAS V", address:"Rua Lourenço Martins do Amaral, 241 – Jardim Brasil, Indaiatuba - SP", phone:"3825-2065", modalities:"Futebol", lat:-23.062457666044523, lon:-47.137675969149406 },
+        { name:"Pista de BMX (Bicicross)", address:"Av. Eng. Fábio Roberto Barnabé, s/nº - Jardim Esplanada, Indaiatuba - SP", phone:"", modalities:"Bicicross", lat:-23.09140565, lon:-47.22532146783908 },
+        { name:"Educando para Vida", address:"Rua Compositor João Canova, 273 – Jardim Lauro Bueno, Indaiatuba - SP", phone:"3834-1697", modalities:"Voleibol e Futsal", lat:-23.102894896948015, lon:-47.237294912338264 },
+        { name:"CEU – Centro de Esportes e Artes Unificados", address:"Rua Jordalino Pietrobom, 1300 Jardim São Conrado, Indaiatuba - SP", phone:"3936-5521 / 3935-9267", modalities:"Futsal", lat:-23.11962079546544, lon:-47.24640369415284 },
+        { name:"Espaço de Lazer Antônio Bicudo de Almeida - Campo do Jardim Paulistano", address:"Rua Martinho Lutero, s/nº - Jardim Paulistano, Indaiatuba - SP", phone:"", modalities:"Futebol", lat:-23.129132412139892, lon:-47.24715471267701 },
+        { name:"Centro Esportivo do Parque Campo Bonito \"Antonio Trinca\"", address:"Av. Ottillia Ferraz de Camargo, 733 - Parque Campo Bonito, Indaiatuba - SP", phone:"3936-1466", modalities:"Capoeira, Futsal, Jiu-Jitsu, Natação e Voleibol", lat:-23.09551312990536, lon:-47.27563977241516 },
+        { name:"Complexo Esportivo da CECAP", address:"Rua Soldado João Carlos de Oliveira Junior, 1587 - Conj. Hab. Brigadeiro Faria Lima, Indaiatuba - SP", phone:"", modalities:"Handebol, Jiu-Jitsu, Natação e Voleibol", lat:-23.107192516976546, lon:-47.22370147705079},
+        { name:"Ginásio do Primavera", address:"Rua 24 de Maio, 2001 - Vila Furlan, Indaiatuba - SP", phone:"", modalities:"Ginástica Rítmica", lat:-23.089256073949702, lon:-47.20574140548707 },
+        { name:"Skate Parque Ecológico", address:"Av. Engenheiro Fábio Roberto Barnabé, s/nº - Jardim Esplanada, Indaiatuba - SP", phone:"(19) 9.8966-8878", modalities:"Skate", lat:-23.08867430486418, lon:-47.22556506392287}
+    ];
+
+    // Map + globals
+    let map, markers = [], userMarker = null;
+
+    function initMap(){
+        // Centraliza o mapa na região de Indaiatuba
+        map = L.map('map').setView([-23.078, -47.209], 12);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors', maxZoom:19
+        }).addTo(map);
+        
+        // Exibe a lista completa de início (sem calcular distância, apenas para preencher)
+        displayInitialList();
+    }
+
+    // Função para exibir a lista inicial sem cálculo de distância
+    function displayInitialList(){
+        let html = '<h3 class="text-lg font-bold text-gray-700 mb-2">Lista Completa de Núcleos:</h3>';
+        NUCLEOS.forEach((p, idx) => {
+            html += generateCenterCard(p, idx + 1);
+        });
+        document.getElementById('results').innerHTML = html;
+        
+        // Adiciona marcadores iniciais (sem foco na localização do aluno)
+        NUCLEOS.forEach((p, idx) => {
+             createNucleoMarker(p, idx + 1);
+        });
+    }
+
+    // Gera o HTML do card de um centro esportivo
+    function generateCenterCard(p, idx, distance = null) {
+        let distanceSpan = distance !== null ? `<span class="text-primary-red font-extrabold block mt-1">📏 ${distance.toFixed(2)} km</span>` : '';
+        return `
+            <div class="p-4 bg-white border border-gray-200 rounded-lg mb-3 cursor-pointer hover:bg-gray-50 transition duration-150" onclick="focusMarker(${idx-1})">
+                <h4 class="text-lg font-bold text-dark-blue">${idx}. ${p.name}</h4>
+                <p class="text-gray-600 text-sm">📍 ${p.address}</p>
+                ${p.phone ? '<p class="text-gray-600 text-sm">📞 ' + p.phone + '</p>' : ''}
+                <p class="text-gray-700 text-sm mt-1">🏷️ ${p.modalities}</p>
+                ${distanceSpan}
+            </div>
+        `;
+    }
+    
+    // Cria o marcador com o ícone customizado
+    function createNucleoMarker(p, idx) {
+        const mi = L.divIcon({ 
+            html:`<div style="background:#1A237E;color:#fff;border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;border:3px solid white; font-weight:700">${idx}</div>`, 
+            iconSize:[30,30] 
+        });
+        const m = L.marker([p.lat, p.lon], {icon:mi}).addTo(map);
+        const popup = `<div class="font-sans" style="max-width:220px"><h4 class="text-dark-blue font-bold">${p.name}</h4><p class="text-sm">${p.address}</p>${p.phone?'<p class="text-xs">📞 '+p.phone+'</p>':''}<p class="text-sm mt-1">🏷️ ${p.modalities}</p></div>`;
+        m.bindPopup(popup);
+        markers.push({marker:m, place:p});
+    }
+
+    // When DOM ready
+    document.addEventListener('DOMContentLoaded', () => {
+        initMap();
+        document.getElementById('searchBtn').addEventListener('click', searchLocation);
+        document.getElementById('locationBtn').addEventListener('click', useCurrentLocation);
+        document.getElementById('address').addEventListener('keypress', e => { if(e.key === 'Enter') searchLocation(); });
+    });
+
+    /********** Busca / Processamento **********/
+    async function searchLocation(){
+        const address = document.getElementById('address').value.trim();
+        if(!address){ 
+             document.getElementById('status-info').innerHTML = '<strong class="text-primary-red">🚨 ERRO:</strong> Por favor, digite um endereço ou CEP completo.';
+             document.getElementById('status-info').classList.add('bg-primary-red/10', 'border-primary-red');
+             return; 
+        }
+        document.getElementById('status-info').innerHTML = '<strong>🔍 Buscando:</strong> Localizando endereço no mapa...';
+        document.getElementById('status-info').classList.remove('bg-primary-red/10', 'border-primary-red');
+
+        try{
+            const q = encodeURIComponent(address);
+            // Usando Nominatim OpenStreetMap para geocodificação
+            const url = 'https://nominatim.openstreetmap.org/search?format=json&q=' + q + '&limit=1&viewbox=-47.3,-23.15,-47.1,-23.0'; 
+            const resp = await fetch(url, {headers:{'Accept-Language':'pt-BR'}});
+            if(!resp.ok) throw new Error('HTTP ' + resp.status);
+            const data = await resp.json();
+
+            if(data && data.length>0){
+                const userLoc = { lat: parseFloat(data[0].lat), lng: parseFloat(data[0].lon) };
+                handleSearchByLocation(userLoc);
+            } else {
+                document.getElementById('status-info').innerHTML = '<strong class="text-primary-red">🚨 ERRO:</strong> Endereço não encontrado. Tente novamente, incluindo a cidade.';
+                document.getElementById('status-info').classList.add('bg-primary-red/10', 'border-primary-red');
+            }
+        } catch(err){
+            console.error(err);
+            document.getElementById('status-info').innerHTML = '<strong class="text-primary-red">🚨 ERRO:</strong> Falha ao buscar endereço. Verifique sua conexão.';
+            document.getElementById('status-info').classList.add('bg-primary-red/10', 'border-primary-red');
+        }
+    }
+
+    function useCurrentLocation(){
+        if(navigator.geolocation){
+            document.getElementById('status-info').innerHTML = '<strong>📍 Buscando:</strong> Obtendo sua localização atual...';
+             document.getElementById('status-info').classList.remove('bg-primary-red/10', 'border-primary-red');
+            
+            navigator.geolocation.getCurrentPosition(pos => {
+                const userLoc = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+                handleSearchByLocation(userLoc);
+            }, err => {
+                document.getElementById('status-info').innerHTML = '<strong class="text-primary-red">🚨 ERRO:</strong> Não foi possível obter sua localização. Permissão negada ou falha.';
+                document.getElementById('status-info').classList.add('bg-primary-red/10', 'border-primary-red');
+            }, { enableHighAccuracy: true, timeout: 5000, maximumAge: 0 });
+        } else {
+            document.getElementById('status-info').innerHTML = '<strong class="text-primary-red">🚨 ERRO:</strong> Geolocalização não suportada pelo seu navegador.';
+            document.getElementById('status-info').classList.add('bg-primary-red/10', 'border-primary-red');
+        }
+    }
+
+    function handleSearchByLocation(userLoc){
+        // Limpa marcadores e lista antiga
+        markers.forEach(m => map.removeLayer(m.marker));
+        markers = [];
+        if(userMarker){ map.removeLayer(userMarker); userMarker = null; }
+
+        // Marcador do usuário (Azul claro/Ação)
+        const ui = L.divIcon({ 
+            html:'<div style="background:#3499FF;width:18px;height:18px;border-radius:50%;border:4px solid white; box-shadow: 0 0 5px rgba(0,0,0,0.5)"></div>', 
+            iconSize:[18,18] 
+        });
+        userMarker = L.marker([userLoc.lat, userLoc.lng], {icon:ui}).addTo(map).bindPopup('📍 Sua Localização').openPopup();
+
+        // 1. Calcular distâncias e ordenar
+        const annotated = NUCLEOS
+            .map(n => ({ ...n, distance: haversine(userLoc.lat, userLoc.lng, n.lat, n.lon) }))
+            .sort((a,b) => a.distance - b.distance);
+
+        // 2. Exibir lista ordenada
+        let html = '<h3 class="text-lg font-bold text-gray-700 mb-4 border-b border-primary-red pb-2">Resultados Ordenados (Mais Próximo)</h3>';
+        annotated.forEach((p, idx) => {
+            html += generateCenterCard(p, idx + 1, p.distance);
+        });
+        document.getElementById('results').innerHTML = html;
+        document.getElementById('status-info').innerHTML = '<strong>✅ SUCESSO:</strong> Resultados encontrados e ordenados por proximidade.';
+        document.getElementById('status-info').classList.remove('bg-primary-red/10', 'border-primary-red');
+        document.getElementById('status-info').classList.add('bg-primary-green/10', 'border-primary-green');
+
+
+        // 3. Criar marcadores no mapa (numerados e com a cor Dark Blue)
+        annotated.forEach((p, idx) => {
+             createNucleoMarker(p, idx + 1);
+        });
+
+        // 4. Ajusta o mapa para mostrar todos os pontos e a localização do aluno
+        const allCoords = annotated.map(p => [p.lat, p.lon]);
+        allCoords.push([userLoc.lat, userLoc.lng]);
+        map.fitBounds(L.latLngBounds(allCoords).pad(0.1));
+    }
+
+    // expõe a função para o click nos cards da lista
+    window.focusMarker = function(index){
+        if(markers[index]){
+            const p = markers[index].place;
+            map.setView([p.lat, p.lon], 16);
+            markers[index].marker.openPopup();
+        }
+    };
+
+    // haversine - Função de cálculo de distância entre dois pontos na esfera terrestre (em km)
+    function haversine(lat1, lon1, lat2, lon2){
+        const R = 6371; // Raio médio da Terra em km
+        const dLat = (lat2 - lat1) * Math.PI / 180;
+        const dLon = (lon2 - lon1) * Math.PI / 180;
+        const a = Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180) * Math.cos(lat2*Math.PI/180) * Math.sin(dLon/2)**2;
+        const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+        return R * c;
+    }
+    </script>
+</body>
+</html>
